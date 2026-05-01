@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Simple Calculator</h2>
+<input type="number" id="num1" placeholder="First number">
+<input type="number" id="num2" placeholder="Second number">
+<br><br>
+<!-- Notice we are calling different functions on click! -->
+<button id="added" onclick="handleAddition()">Add (+)</button>
+<button onclick="handleSubtraction()">Subtract (-)</button>
+<h3 id="resultDisplay">Result: --</h3>
+<script>
+// --- 1. YOUR PURE FUNCTIONS ---
+// Write two arrow functions here: 'add(a, b)' and 'subtract(a, b)'
+
+
+const add = (a,b) => {
+    return  a + b;
+};
+const subtract =(a,b) => {
+    return a-b;
+}
+
+
+// They should ONLY do the math and return the result. No DOM stuff here.
+// --- 2. THE DOM HANDLER FUNCTIONS ---
+// These are provided. They get data from the screen, call YOUR pure functions, and update the screen.
+function handleAddition() {
+let n1 = Number(document.getElementById('num1').value);
+let n2 = Number(document.getElementById('num2').value);
+let total = add(n1, n2); // Calls your pure function!
+document.getElementById('resultDisplay').textContent = "Result: " + total;
+}
+function handleSubtraction() {
+let n1 = Number(document.getElementById('num1').value);
+let n2 = Number(document.getElementById('num2').value);
+let total = subtract(n1, n2); // Calls your pure function!
+document.getElementById('resultDisplay').textContent = "Result: " + total;
+}
+</script>
+</body>
+</html>
